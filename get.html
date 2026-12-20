@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get LinksSaver</title>
+<meta name="description" content="LinksSaver keeps your links, notes and files in folders on your own device. Free for iPhone, iPad and Android.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --text: #24222b;
+    --text-muted: #6b6478;
+    --heading: #3d2b76;
+    --accent: #0f766e;
+    --accent-soft: #e6f3f1;
+    --border: #e6e2ec;
+    --code-bg: #f4f1f9;
+    --shadow: 0 1px 2px rgba(36, 26, 66, 0.04), 0 8px 24px rgba(36, 26, 66, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17151d;
+      --surface: #1e1b26;
+      --surface-raised: #241f30;
+      --text: #ece9f2;
+      --text-muted: #a79fc0;
+      --heading: #c3b2f7;
+      --accent: #5eead4;
+      --accent-soft: #1c3532;
+      --border: #322c40;
+      --code-bg: #241f30;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #17151d;
+    --surface: #1e1b26;
+    --surface-raised: #241f30;
+    --text: #ece9f2;
+    --text-muted: #a79fc0;
+    --heading: #c3b2f7;
+    --accent: #5eead4;
+    --accent-soft: #1c3532;
+    --border: #322c40;
+    --code-bg: #241f30;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 0 20px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-block: 56px 80px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mark {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    background: linear-gradient(155deg, var(--heading), var(--accent));
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow);
+  }
+  .mark svg { width: 24px; height: 24px; }
+
+  .masthead-text h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.3rem);
+    line-height: 1.15;
+    color: var(--heading);
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .meta-line {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .meta-line b { color: var(--text); font-weight: 600; }
+
+  .lede {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    line-height: 1.55;
+    color: var(--text);
+    max-width: 62ch;
+    margin: 0 0 32px;
+  }
+
+  .glance {
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    border-radius: 14px;
+    padding: 22px 26px 24px;
+    margin-bottom: 44px;
+  }
+  .glance-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .glance ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .glance li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.97rem;
+  }
+  .glance li svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  nav.toc {
+    margin: 0 0 48px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  nav.toc .toc-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 24px;
+    counter-reset: toc;
+  }
+  nav.toc li {
+    counter-increment: toc;
+    break-inside: avoid;
+    margin-bottom: 7px;
+    font-size: 0.92rem;
+  }
+  nav.toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  nav.toc a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-bottom: 40px; scroll-margin-top: 20px; }
+
+  h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--heading);
+    margin: 0 0 14px;
+    text-wrap: balance;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 .num {
+    font-family: 'Public Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  section p { margin: 0 0 14px; max-width: 68ch; }
+  section p:last-child { margin-bottom: 0; }
+
+  section ul, section ol.plain {
+    margin: 0 0 14px;
+    padding-left: 22px;
+    max-width: 66ch;
+  }
+  section li { margin-bottom: 6px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.permissions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 480px;
+  }
+  table.permissions th {
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 12px 16px;
+    background: var(--code-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  table.permissions td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.permissions tr:last-child td { border-bottom: none; }
+  table.permissions code {
+    font-family: 'Space Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  table.permissions .status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status.used { color: var(--accent); }
+  .status.unused { color: var(--text-muted); }
+  section code { font-family: ui-monospace, monospace; font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .other { font-size: 0.88rem; color: var(--text-muted); margin: -20px 0 32px; }
+  .other a { color: var(--accent); }
+
+  .callout {
+    border-left: 3px solid var(--heading);
+    padding: 4px 0 4px 18px;
+    margin: 18px 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    max-width: 64ch;
+  }
+  .callout b { color: var(--text); }
+
+  footer.contact {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer.contact .q { font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; color: var(--text); }
+  footer.contact a.mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--surface);
+    background: var(--heading);
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  footer.contact a.mail svg { width: 15px; height: 15px; }
+
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    header.masthead { gap: 14px; }
+    .mark { width: 40px; height: 40px; border-radius: 9px; }
+  }
+  details.faq { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin-bottom: 10px; }
+  details.faq summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--accent); font-weight: 700; }
+  details.faq[open] summary::after { content: "\2013"; }
+  details.faq .a { padding: 0 18px 16px; color: var(--text); }
+  details.faq .a p { margin: 0 0 10px; max-width: 66ch; }
+  details.faq .a p:last-child { margin-bottom: 0; }
+  .contact-card { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); border-radius: 14px; padding: 22px 26px; margin-bottom: 44px; }
+  .contact-card p { margin: 0 0 12px; }
+  .contact-card a.mail { display: inline-flex; align-items: center; gap: 8px; color: var(--surface); background: var(--heading); padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 28px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px; text-decoration: none;
+           background: var(--heading); color: var(--surface); font-weight: 600; }
+  .store small { display: block; font-weight: 500; font-size: 0.75rem; opacity: .85; }
+  .store svg { width: 22px; height: 22px; flex: none; }
+  .note { color: var(--text-muted); font-size: 0.92rem; max-width: 62ch; }
+</style>
+<script>
+  // Phones and tablets go straight to their store; computers see both buttons.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var target = ios ? "https://apps.apple.com/app/id6839988543"
+               : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=com.linkssaver.thelinksbox" : null;
+    if (target && !/[?&]stay/.test(location.search)) location.replace(target);
+  })();
+</script>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>
+        <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.5-1.5"/>
+      </svg>
+    </div>
+    <div class="masthead-text">
+      <h1>Get LinksSaver</h1>
+      <div class="meta-line"><span>Free for <b>iPhone</b>, <b>iPad</b> and <b>Android</b></span></div>
+    </div>
+  </header>
+
+  <p class="lede">Someone shared links with you from LinksSaver. Install the app to open their folders, notes and backups, and to keep your own links organized the same way.</p>
+
+  <div class="stores">
+    <a class="store" href="https://apps.apple.com/app/id6839988543">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.4-4zM14.1 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+      <span><small>Download on the</small>App Store</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.linkssaver.thelinksbox">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.5v19l10.2-9.5L4 2.5zm11.6 8.2L6.3 2.1l11.9 6.8-2.6 1.8zm0 2.6 2.6 1.8L6.3 21.9l9.3-8.6zm4-4.2 2.4 1.4c.8.5.8 1.6 0 2.1l-2.4 1.4-2.8-2.4 2.8-2.5z"/></svg>
+      <span><small>Get it on</small>Google Play</span></a>
+  </div>
+
+  <p class="note">Received a LinksSaver backup (<code>.lzip</code> or <code>.xml</code>)? After installing, open the file and choose LinksSaver, or use <b>Restore Backup</b> in the app. A shared web page (<code>.html</code>) opens in any browser, and browsers can import it as bookmarks.</p>
+  <p class="note">Questions? See <a href="support.html">LinksSaver Support</a> · <a href="ios.html">Privacy (iPhone &amp; iPad)</a> · <a href="privacy.html">Privacy (Android)</a></p>
+</div>
+</body>
+</html>
