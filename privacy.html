@@ -1,0 +1,457 @@
+<title>LinksSaver Privacy Policy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
+    --text: #24222b;
+    --text-muted: #6b6478;
+    --heading: #3d2b76;
+    --accent: #0f766e;
+    --accent-soft: #e6f3f1;
+    --border: #e6e2ec;
+    --code-bg: #f4f1f9;
+    --shadow: 0 1px 2px rgba(36, 26, 66, 0.04), 0 8px 24px rgba(36, 26, 66, 0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17151d;
+      --surface: #1e1b26;
+      --surface-raised: #241f30;
+      --text: #ece9f2;
+      --text-muted: #a79fc0;
+      --heading: #c3b2f7;
+      --accent: #5eead4;
+      --accent-soft: #1c3532;
+      --border: #322c40;
+      --code-bg: #241f30;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #17151d;
+    --surface: #1e1b26;
+    --surface-raised: #241f30;
+    --text: #ece9f2;
+    --text-muted: #a79fc0;
+    --heading: #c3b2f7;
+    --accent: #5eead4;
+    --accent-soft: #1c3532;
+    --border: #322c40;
+    --code-bg: #241f30;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 0 20px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-block: 56px 80px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mark {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    background: linear-gradient(155deg, var(--heading), var(--accent));
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow);
+  }
+  .mark svg { width: 24px; height: 24px; }
+
+  .masthead-text h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.3rem);
+    line-height: 1.15;
+    color: var(--heading);
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .meta-line {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .meta-line b { color: var(--text); font-weight: 600; }
+
+  .lede {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    line-height: 1.55;
+    color: var(--text);
+    max-width: 62ch;
+    margin: 0 0 32px;
+  }
+
+  .glance {
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+    border-radius: 14px;
+    padding: 22px 26px 24px;
+    margin-bottom: 44px;
+  }
+  .glance-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .glance ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .glance li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.97rem;
+  }
+  .glance li svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+
+  nav.toc {
+    margin: 0 0 48px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  nav.toc .toc-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 24px;
+    counter-reset: toc;
+  }
+  nav.toc li {
+    counter-increment: toc;
+    break-inside: avoid;
+    margin-bottom: 7px;
+    font-size: 0.92rem;
+  }
+  nav.toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  nav.toc a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-bottom: 40px; scroll-margin-top: 20px; }
+
+  h2 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--heading);
+    margin: 0 0 14px;
+    text-wrap: balance;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  h2 .num {
+    font-family: 'Public Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  section p { margin: 0 0 14px; max-width: 68ch; }
+  section p:last-child { margin-bottom: 0; }
+
+  section ul, section ol.plain {
+    margin: 0 0 14px;
+    padding-left: 22px;
+    max-width: 66ch;
+  }
+  section li { margin-bottom: 6px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.permissions {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    min-width: 480px;
+  }
+  table.permissions th {
+    text-align: left;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 12px 16px;
+    background: var(--code-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  table.permissions td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.permissions tr:last-child td { border-bottom: none; }
+  table.permissions code {
+    font-family: 'Space Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  table.permissions .status {
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .status.used { color: var(--accent); }
+  .status.unused { color: var(--text-muted); }
+  section code { font-family: ui-monospace, monospace; font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .other { font-size: 0.88rem; color: var(--text-muted); margin: -20px 0 32px; }
+  .other a { color: var(--accent); }
+
+  .callout {
+    border-left: 3px solid var(--heading);
+    padding: 4px 0 4px 18px;
+    margin: 18px 0;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    max-width: 64ch;
+  }
+  .callout b { color: var(--text); }
+
+  footer.contact {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer.contact .q { font-family: 'Newsreader', Georgia, serif; font-size: 1.05rem; color: var(--text); }
+  footer.contact a.mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--surface);
+    background: var(--heading);
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  footer.contact a.mail svg { width: 15px; height: 15px; }
+
+  @media (max-width: 640px) {
+    nav.toc ol { columns: 1; }
+    header.masthead { gap: 14px; }
+    .mark { width: 40px; height: 40px; border-radius: 9px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>
+        <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.5-1.5"/>
+      </svg>
+    </div>
+    <div class="masthead-text">
+      <h1>LinksSaver Privacy Policy</h1>
+      <div class="meta-line">
+        <span><b>Effective</b> December 17, 2026</span>
+        <span>&middot;</span>
+        <span>Applies to <b>com.linkssaver.thelinksbox</b> on Google Play</span>
+      </div>
+    </div>
+  </header>
+
+  <p class="lede">LinksSaver is a bookmark and note-keeping app built to work the way a filing cabinet does &mdash; everything you save stays in the drawer you put it in, on your own device, unless you personally decide to move a copy somewhere else.</p>
+
+  <p class="other">Using LinksSaver on iPhone or iPad? See the <a href="ios.html">iOS privacy policy</a>.</p>
+
+  <div class="glance">
+    <div class="glance-label">At a glance</div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Your links, notes, folders, and attached files are stored only on your device.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Nothing leaves your device unless you choose to export or share it yourself, or turn on backup or sync with your own Google Drive &mdash; your data goes straight to your own account, and we never see it.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> AI notes are written on your device &mdash; no page content or note text is sent to any server.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> No advertising, no analytics, no trackers, and no advertising ID are used.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> LinksSaver has no server of its own &mdash; there is nowhere for your data to be collected to.</li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="toc-label">In this policy</div>
+    <ol>
+      <li><a href="#storage">What LinksSaver stores, and where</a></li>
+      <li><a href="#export">Backups, exports and sharing</a></li>
+      <li><a href="#drive">Backup and sync with your Google Drive</a></li>
+      <li><a href="#camera">Camera, video and sound</a></li>
+      <li><a href="#ai">AI notes</a></li>
+      <li><a href="#network">Network access</a></li>
+      <li><a href="#permissions">Permissions this app requests</a></li>
+      <li><a href="#sharing">Sharing with third parties</a></li>
+      <li><a href="#retention">Retention and deletion</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#format">The LinksSaver file format</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+    </ol>
+  </nav>
+
+  <section id="storage">
+    <h2><span class="num">01</span>What LinksSaver stores, and where</h2>
+    <p>Every link, note, folder, tag, and local attachment you create is written to a private, on-device database that belongs only to the LinksSaver app &mdash; the same storage area every Android app uses for its own working data. It is not readable by other apps, and LinksSaver sends it nowhere unless you turn on backup or sync with your own Google Drive (section 03).</p>
+    <p>This data is removed automatically if you uninstall the app, or manually whenever you delete a link, note, or folder from within LinksSaver.</p>
+  </section>
+
+  <section id="export">
+    <h2><span class="num">02</span>Backups, exports and sharing</h2>
+    <p>You can save a backup file (<code>.xml</code> or <code>.lzip</code>) to your device's storage, or share links, notes and files with another app. When you share, Android shows its standard share sheet and the content goes only where you send it &mdash; for example email, a messaging app, or a cloud storage app you choose. Restoring reads a backup file you pick in the same way.</p>
+    <p>You can also turn on <b>Automatic Backup</b>, which saves a backup on a schedule to a folder you choose on your device, or to your own Google Drive (see the next section).</p>
+    <div class="callout">Nothing passes through a LinksSaver-operated server at any point &mdash; because none exists.</div>
+  </section>
+
+  <section id="drive">
+    <h2><span class="num">03</span>Backup and sync with your Google Drive</h2>
+    <p>If you choose <b>Google Drive</b> in Automatic Backup, <b>Restore from Google Drive</b>, or <b>Sync</b> with Google Drive, LinksSaver asks you to sign in to Google and allow access to your Drive. It asks only for Google&rsquo;s most limited Drive permission (<code>drive.file</code>), which lets LinksSaver see and change only the files LinksSaver itself created. It cannot see, read or change anything else in your Drive.</p>
+    <p><b>What LinksSaver does with this access:</b> it creates a folder called &ldquo;LinksSaver Backups&rdquo; in your Drive and uploads your backup files to it; it deletes its own older automatic backups beyond the number you chose to keep; and it lists and downloads those backups when you restore. It also reads your Google account&rsquo;s email address, to show you which account is in use, and your Drive&rsquo;s free space, to warn you if a backup won&rsquo;t fit.</p>
+    <p><b>Sync between your devices:</b> if you turn on <b>Settings &rarr; Sync</b> with Google Drive, LinksSaver keeps your links, folders, notes, photos and files the same on all your devices that have LinksSaver signed in to the same Google account (Android phones and tablets, iPhones and iPads). It creates a second folder, &ldquo;LinksSaver Sync&rdquo;, in your Drive, holding: small files describing what changed on each device (for example a link&rsquo;s title, address, note, folder, rating, or that it was deleted, with the time of each change); now and then a copy of your whole library, so a new device can start from it; and one copy of each photo or file you saved in LinksSaver. Your other devices read this folder and apply the changes. LinksSaver syncs when you open it, shortly after you make a change, and now and then in the background. Before the first sync, a backup of the library already on the device is saved on that device, so nothing can be lost by joining. Turning sync off stops it; the folder stays in your Drive until you delete it.</p>
+    <p><b>Where your data goes:</b> backups and sync files travel directly from your device to Google&rsquo;s servers over an encrypted connection. They never pass through a server run by LinksSaver, and we never receive, see or store them. They are kept in your Google account under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s privacy policy</a>, and you can view or delete them in Google Drive at any time.</p>
+    <p><b>Your Google sign-in:</b> the permission Google gives LinksSaver is kept only on your device, so scheduled backups and sync can run without asking again. On Android it is held by Google Play services on your phone; choosing <b>Use Another Account</b> removes it. You can also remove LinksSaver&rsquo;s access at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
+    <div class="callout">LinksSaver&rsquo;s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Data from Google is used only to make and restore your backups and to sync your library between your own devices. It is never used for advertising, never sold, never shared with anyone, and never read by a person.</div>
+  </section>
+
+  <section id="camera">
+    <h2><span class="num">04</span>Camera, video and sound</h2>
+    <p>LinksSaver asks for camera access only so you can take a photo to save into a folder, when you choose to. Videos and sound recordings are made with your device's own camera or recorder app, again only when you ask. Nothing is ever captured automatically, and whatever you capture is stored like the rest of your data &mdash; privately, on your device.</p>
+  </section>
+
+  <section id="ai">
+    <h2><span class="num">05</span>AI notes</h2>
+    <p>The optional AI note feature writes a short summary of a saved page entirely on your device. To use it, you choose to download a language model file (about 258&nbsp;MB, model data only); the file is downloaded from Hugging Face like any ordinary download, and from then on notes are generated offline. No page content, prompt or note text is ever sent off your device.</p>
+  </section>
+
+  <section id="network">
+    <h2><span class="num">06</span>Network access</h2>
+    <p>LinksSaver connects to the internet only for what you'd expect from a bookmarking app: opening the web pages behind your saved links, fetching a page's title, icon and preview from that website, saving a page for offline reading when you ask it to, the optional AI model download described above, and &mdash; only if you turn it on &mdash; Google sign-in and Google Drive for your backups and sync. These requests go directly from your device to the websites concerned; none of this traffic is routed through, or logged by, any server operated by LinksSaver.</p>
+  </section>
+
+  <section id="permissions">
+    <h2><span class="num">07</span>Permissions this app requests</h2>
+    <p>Android requires every permission an app might use to be declared up front. Here is what each one declared by LinksSaver is actually for:</p>
+    <div class="table-wrap">
+      <table class="permissions">
+        <thead>
+          <tr><th>Permission</th><th>Used for</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>INTERNET</code></td><td>Opening saved links, loading previews and offline copies, and the optional AI model download.</td><td class="status used">In use</td></tr>
+          <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>Checking whether a connection is available before attempting a network action.</td><td class="status used">In use</td></tr>
+          <tr><td><code>CAMERA</code></td><td>Taking a photo to save into a folder, only when you choose to.</td><td class="status used">In use</td></tr>
+          <tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Keeping the automatic backup and background sync schedules after your phone restarts.</td><td class="status used">In use</td></tr>
+          <tr><td><code>ACCESS_FINE_LOCATION</code></td><td>Not used by this app &mdash; explicitly removed in the app manifest.</td><td class="status unused">Not used</td></tr>
+          <tr><td><code>RECORD_AUDIO</code></td><td>Not requested &mdash; sound is recorded by your device's own recorder app; explicitly removed in the app manifest.</td><td class="status unused">Not used</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sharing">
+    <h2><span class="num">08</span>Sharing with third parties</h2>
+    <p>LinksSaver does not sell, rent, or share your data with advertisers, analytics vendors, or any other third party. The only data that ever goes to another company is your own backup and sync data, sent at your request to your own Google Drive, as described above. It includes no advertising SDK and no analytics SDK, and does not read or transmit your device's advertising ID.</p>
+  </section>
+
+  <section id="retention">
+    <h2><span class="num">09</span>Retention and deletion</h2>
+    <p>Your data stays on your device for as long as you keep the app installed, or until you delete it yourself within LinksSaver. Uninstalling the app removes its data. Backups in your Google Drive stay there until you delete them, or until LinksSaver replaces them with newer automatic backups as you set under <b>Keep</b>; uninstalling LinksSaver does not remove them. The &ldquo;LinksSaver Sync&rdquo; folder also stays when you turn sync off or uninstall the app, so your other devices keep their links; delete it in Google Drive when you no longer want it. Backup files you saved or shared stay wherever you put them, under your control.</p>
+  </section>
+
+  <section id="children">
+    <h2><span class="num">10</span>Children's privacy</h2>
+    <p>LinksSaver is a general-audience productivity tool and is not directed at children under 13. It does not knowingly collect personal information from children.</p>
+  </section>
+
+  <section id="format">
+    <h2><span class="num">11</span>The LinksSaver file format</h2>
+    <p>Your backups are your data: you may always open, convert or move your own LinksSaver files with any tool you like.</p>
+    <p>The LinksSaver file formats (<code>.lzip</code> and LinksSaver <code>.xml</code>) &mdash; their structure, element names and organisation, and every description of them &mdash; are original works of Khalid Khawaja, protected by copyright. &copy; 2011&ndash;2026 Khalid Khawaja. All rights reserved except as granted here.</p>
+    <p><b>Free for non-commercial use.</b> Anyone may read and write LinksSaver files free of charge and without asking, for personal, educational, research or other non-commercial purposes, including in free, open-source software that is not sold and is not part of a commercial service.</p>
+    <p><b>Commercial use needs a licence.</b> Any commercial use requires a prior, explicit licence in writing signed by Khalid Khawaja. That includes reading, writing, importing, exporting or converting LinksSaver files in or for any product or service that is sold, licensed for a fee, paid for by subscriptions, in-app purchases or advertising, or offered by a business to its customers, and studying or reverse-engineering the formats or the app for that purpose. No licence for commercial use is granted or implied by this page, by the publication of any LinksSaver file or description of the formats, or by any delay or failure to enforce these terms. These terms apply to the fullest extent permitted by law. To ask for a licence, use the contact address below.</p>
+    <p>LinksSaver&trade; and the LinksSaver logo are trademarks of Khalid Khawaja, and may not be used to name or promote another product, or to suggest that one is made, endorsed or approved by LinksSaver, without written permission.</p>
+  </section>
+
+  <section id="changes">
+    <h2><span class="num">12</span>Changes to this policy</h2>
+    <p>If this policy changes, the update will be published on this same page with a new effective date above. Continued use of LinksSaver after a change means you accept the revised policy.</p>
+  </section>
+
+  <footer class="contact">
+    <div class="q">Questions about this policy?</div>
+    <a class="mail" href="mailto:khalid7000@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+      khalid7000@gmail.com
+    </a>
+  </footer>
+
+</div>
